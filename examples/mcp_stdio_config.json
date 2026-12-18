@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "chemistry-harness": {
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+      "args": ["-m", "mcp_server"],
+      "cwd": "/Users/grace/Desktop/chemistry-harness-integration",
+      "env": {
+        "PYTHONPATH": "/Users/grace/Desktop/chemistry-harness-integration"
+      }
+    }
+  }
+}

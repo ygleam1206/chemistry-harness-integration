@@ -1,0 +1,6 @@
+# Chemistry Harness 运行依赖（Python 3.11+，已在 Python 3.14 验证）
+# 安装：python3 -m pip install -r requirements.txt
+mcp>=2.3,<3
+rdkit>=2026.9
+pydantic>=2.0
+numpy>=1.26

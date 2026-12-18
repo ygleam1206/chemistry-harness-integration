@@ -1,0 +1,56 @@
+"""ChemDraw Adapter 公共接口包（平台实现位于子模块）。"""
+
+from .base import ChemDrawAdapter, WorkspacePolicy, coerce_format, validate_output_extension
+from .exceptions import (
+    AdapterError,
+    ApplicationUnavailableError,
+    CapabilityNotSupportedError,
+    DocumentTargetError,
+    FileOperationError,
+    OperationTimeoutError,
+    SelectionEmptyError,
+    UnsupportedFormatError,
+    UserInteractionRequiredError,
+    WorkspaceViolationError,
+)
+from .models import (
+    AdapterErrorInfo,
+    AdapterResult,
+    AvailabilityInfo,
+    Capability,
+    CleanOutcome,
+    DocumentHandle,
+    ErrorCode,
+    ExportedFile,
+    Format,
+    OperationMetadata,
+    SelectionInfo,
+)
+
+__all__ = [
+    "AdapterError",
+    "AdapterErrorInfo",
+    "AdapterResult",
+    "ApplicationUnavailableError",
+    "AvailabilityInfo",
+    "Capability",
+    "CapabilityNotSupportedError",
+    "ChemDrawAdapter",
+    "CleanOutcome",
+    "DocumentHandle",
+    "DocumentTargetError",
+    "ErrorCode",
+    "ExportedFile",
+    "FileOperationError",
+    "Format",
+    "OperationMetadata",
+    "OperationTimeoutError",
+    "SelectionEmptyError",
+    "SelectionInfo",
+    "UnsupportedFormatError",
+    "UserInteractionRequiredError",
+    "WorkspacePolicy",
+    "WorkspaceViolationError",
+    "coerce_format",
+    "validate_output_extension",
+]

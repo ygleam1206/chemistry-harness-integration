@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 运行产物（保留输入样例与工作流证据文件）
+workspace/intermediate/*
+!workspace/intermediate/.gitkeep
+workspace/output/*
+!workspace/output/.gitkeep
+!workspace/output/workflow_it_result.sdf
+!workspace/output/workflow_it_result_report.json

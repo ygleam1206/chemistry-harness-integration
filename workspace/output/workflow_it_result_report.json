@@ -1,0 +1,668 @@
+{
+  "workflow": "chemdraw_to_3d_workflow",
+  "run_id": "1797495596_fda401",
+  "success": true,
+  "input_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml",
+  "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+  "parameters": {
+    "seed": 42,
+    "force_field": "MMFF94",
+    "max_iterations": 200,
+    "overwrite": false,
+    "component_index": null
+  },
+  "started_at": "2026-12-17T08:19:56.839+00:00",
+  "finished_at": "2026-12-17T08:20:01.545+00:00",
+  "duration_ms": 4705.446,
+  "steps": [
+    {
+      "name": "check_chemdraw_availability",
+      "status": "success",
+      "tool": "chemdraw_check_availability",
+      "input": {},
+      "output": {
+        "success": true,
+        "data": {
+          "available": true,
+          "installed": true,
+          "running": true,
+          "responsive": true,
+          "version": "22.0.0.22",
+          "capabilities": [
+            "export.cdxml",
+            "export.pdf",
+            "clean.selection",
+            "open_document",
+            "document.close",
+            "selection.read",
+            "export.sdf",
+            "export.mol",
+            "selection.select_all",
+            "clean.document"
+          ],
+          "reason": null
+        },
+        "metadata": {
+          "operation": "check_availability",
+          "duration_ms": 107.454,
+          "target_path": null,
+          "warnings": [],
+          "tool": "chemdraw_check_availability"
+        }
+      },
+      "started_at": "2026-12-17T08:19:56.840+00:00",
+      "ended_at": "2026-12-17T08:19:56.948+00:00",
+      "duration_ms": 107.762,
+      "error": null
+    },
+    {
+      "name": "check_rdkit_availability",
+      "status": "success",
+      "tool": "rdkit_check_availability",
+      "input": {},
+      "output": {
+        "success": true,
+        "data": {
+          "available": true,
+          "version": "2026.09.3",
+          "capabilities": [
+            "parse_smiles",
+            "read_mol",
+            "read_sdf",
+            "get_molecule_info",
+            "convert_smiles",
+            "export.mol",
+            "export.sdf",
+            "conformer.generate_3d",
+            "optimize.mmff94",
+            "optimize.mmff94s"
+          ],
+          "reason": null
+        },
+        "metadata": {
+          "operation": "check_availability",
+          "duration_ms": 0.17,
+          "target_path": null,
+          "warnings": [],
+          "tool": "rdkit_check_availability"
+        }
+      },
+      "started_at": "2026-12-17T08:19:56.948+00:00",
+      "ended_at": "2026-12-17T08:19:56.948+00:00",
+      "duration_ms": 0.213,
+      "error": null
+    },
+    {
+      "name": "open_document",
+      "status": "success",
+      "tool": "chemdraw_open_document",
+      "input": {
+        "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "document_token": "e457eee71b30446c98e03faf2010280b",
+          "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml",
+          "display_name": "workflow_it_copy.cdxml"
+        },
+        "metadata": {
+          "operation": "open_document",
+          "duration_ms": 1360.86,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml",
+          "warnings": [],
+          "tool": "chemdraw_open_document"
+        }
+      },
+      "started_at": "2026-12-17T08:19:56.948+00:00",
+      "ended_at": "2026-12-17T08:19:58.309+00:00",
+      "duration_ms": 1361.05,
+      "error": null
+    },
+    {
+      "name": "select_all",
+      "status": "success",
+      "tool": "chemdraw_select_all",
+      "input": {
+        "document_token": "e457eee71b30446c98e03faf2010280b"
+      },
+      "output": {
+        "success": true,
+        "data": null,
+        "metadata": {
+          "operation": "select_all",
+          "duration_ms": 1204.789,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml",
+          "warnings": [],
+          "tool": "chemdraw_select_all"
+        }
+      },
+      "started_at": "2026-12-17T08:19:58.309+00:00",
+      "ended_at": "2026-12-17T08:19:59.514+00:00",
+      "duration_ms": 1205.078,
+      "error": null
+    },
+    {
+      "name": "read_selection",
+      "status": "success",
+      "tool": "chemdraw_read_selection",
+      "input": {
+        "document_token": "e457eee71b30446c98e03faf2010280b"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14",
+          "molecular_formula": "C110H95Cl10N5O15",
+          "molecular_weight": 2081.49,
+          "exact_mass": 2075.37099439,
+          "elemental_analysis": "C, 63.47; H, 4.60; Cl, 17.03; N, 3.36; O, 11.53"
+        },
+        "metadata": {
+          "operation": "read_selection",
+          "duration_ms": 1078.717,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml",
+          "warnings": [],
+          "tool": "chemdraw_read_selection"
+        }
+      },
+      "started_at": "2026-12-17T08:19:59.514+00:00",
+      "ended_at": "2026-12-17T08:20:00.593+00:00",
+      "duration_ms": 1078.908,
+      "error": null
+    },
+    {
+      "name": "validate_smiles",
+      "status": "success",
+      "tool": "workflow_validate_smiles",
+      "input": {
+        "selection_smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "selection_smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14",
+          "selected_smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14",
+          "component_index": null,
+          "component_count": 5
+        },
+        "metadata": {
+          "operation": "validate_smiles",
+          "duration_ms": 0.0,
+          "target_path": null,
+          "warnings": [],
+          "tool": "workflow_validate_smiles"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.593+00:00",
+      "ended_at": "2026-12-17T08:20:00.593+00:00",
+      "duration_ms": 0.017,
+      "error": null
+    },
+    {
+      "name": "rdkit_parse_smiles",
+      "status": "success",
+      "tool": "rdkit_parse_smiles",
+      "input": {
+        "smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "molecule_id": "mol-b9351f655c",
+          "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+          "molecular_formula": "C110H95Cl10N5O15",
+          "molecular_weight": 2081.519999999998,
+          "exact_mass": 2075.3709941399998,
+          "atom_count": 140,
+          "heavy_atom_count": 140,
+          "bond_count": 150,
+          "has_3d_coords": false,
+          "source": "smiles",
+          "source_path": null,
+          "record_index": null,
+          "record_count": 1,
+          "properties": {}
+        },
+        "metadata": {
+          "operation": "parse_smiles",
+          "duration_ms": 3.46,
+          "target_path": null,
+          "warnings": [],
+          "tool": "rdkit_parse_smiles"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.593+00:00",
+      "ended_at": "2026-12-17T08:20:00.597+00:00",
+      "duration_ms": 3.699,
+      "error": null
+    },
+    {
+      "name": "rdkit_get_molecule_info",
+      "status": "success",
+      "tool": "rdkit_get_molecule_info",
+      "input": {
+        "smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "molecule_id": "mol-b9351f655c",
+          "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+          "molecular_formula": "C110H95Cl10N5O15",
+          "molecular_weight": 2081.519999999998,
+          "exact_mass": 2075.3709941399998,
+          "atom_count": 140,
+          "heavy_atom_count": 140,
+          "bond_count": 150,
+          "has_3d_coords": false,
+          "source": "smiles",
+          "source_path": null,
+          "record_index": null,
+          "record_count": 1,
+          "properties": {}
+        },
+        "metadata": {
+          "operation": "get_molecule_info",
+          "duration_ms": 2.483,
+          "target_path": null,
+          "warnings": [],
+          "tool": "rdkit_get_molecule_info"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.597+00:00",
+      "ended_at": "2026-12-17T08:20:00.600+00:00",
+      "duration_ms": 2.577,
+      "error": null
+    },
+    {
+      "name": "rdkit_generate_3d_conformer",
+      "status": "success",
+      "tool": "rdkit_generate_3d_conformer",
+      "input": {
+        "smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14",
+        "seed": 42,
+        "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "molecule_id": "mol-b9351f655c",
+          "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+          "molecular_formula": "C110H95Cl10N5O15",
+          "molecular_weight": 2081.519999999998,
+          "seed": 42,
+          "method": "ETKDGv3",
+          "conformer_id": 0,
+          "num_atoms": 235,
+          "num_heavy_atoms": 140,
+          "num_bonds": 245,
+          "hydrogens_added": true,
+          "has_3d_coords": true,
+          "status": "generated",
+          "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf",
+          "exported_file": {
+            "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf",
+            "format": "sdf",
+            "size_bytes": 20225,
+            "sha256": "ee998a5419388f78115d3c2abb5b76666465239f15a6f2bcb90f28c4e338e523",
+            "validated": true,
+            "validation_summary": {
+              "valid": true,
+              "format": "sdf",
+              "exists": true,
+              "size_bytes": 20225,
+              "record_count": 1,
+              "valid_record_count": 1
+            }
+          }
+        },
+        "metadata": {
+          "operation": "generate_3d_conformer",
+          "duration_ms": 116.261,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf",
+          "warnings": [],
+          "tool": "rdkit_generate_3d_conformer"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.600+00:00",
+      "ended_at": "2026-12-17T08:20:00.716+00:00",
+      "duration_ms": 116.443,
+      "error": null
+    },
+    {
+      "name": "rdkit_optimize_conformer",
+      "status": "success",
+      "tool": "rdkit_optimize_conformer",
+      "input": {
+        "input_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf",
+        "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+        "force_field": "MMFF94",
+        "max_iterations": 200
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "molecule_id": "mol-b9351f655c",
+          "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+          "molecular_formula": "C110H95Cl10N5O15",
+          "force_field": "MMFF94",
+          "supported": true,
+          "status": "not_converged",
+          "converged": false,
+          "initial_energy": 580.1881338147485,
+          "energy": 376.8592234499677,
+          "energy_unit": "kcal/mol",
+          "status_code": 1,
+          "iterations": null,
+          "max_iterations": 200,
+          "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+          "exported_file": {
+            "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+            "format": "sdf",
+            "size_bytes": 20472,
+            "sha256": "64caaec0277aa9ef81fee1a3c8977e5058865f41d868cbc5c2fa57e491a68927",
+            "validated": true,
+            "validation_summary": {
+              "valid": true,
+              "format": "sdf",
+              "exists": true,
+              "size_bytes": 20472,
+              "record_count": 1,
+              "valid_record_count": 1
+            }
+          }
+        },
+        "metadata": {
+          "operation": "optimize_conformer",
+          "duration_ms": 218.669,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+          "warnings": [],
+          "tool": "rdkit_optimize_conformer"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.716+00:00",
+      "ended_at": "2026-12-17T08:20:00.935+00:00",
+      "duration_ms": 218.884,
+      "error": null
+    },
+    {
+      "name": "rdkit_export_sdf",
+      "status": "success",
+      "tool": "rdkit_export_molecule",
+      "input": {
+        "input_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+        "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+        "output_format": "sdf"
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+          "format": "sdf",
+          "size_bytes": 20472,
+          "sha256": "64caaec0277aa9ef81fee1a3c8977e5058865f41d868cbc5c2fa57e491a68927",
+          "validated": true,
+          "validation_summary": {
+            "valid": true,
+            "format": "sdf",
+            "exists": true,
+            "size_bytes": 20472,
+            "record_count": 1,
+            "valid_record_count": 1
+          }
+        },
+        "metadata": {
+          "operation": "export_molecule",
+          "duration_ms": 6.074,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+          "warnings": [],
+          "tool": "rdkit_export_molecule"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.935+00:00",
+      "ended_at": "2026-12-17T08:20:00.941+00:00",
+      "duration_ms": 6.253,
+      "error": null
+    },
+    {
+      "name": "verify_output",
+      "status": "success",
+      "tool": "rdkit_read_molecule",
+      "input": {
+        "input_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+        "record_index": 0
+      },
+      "output": {
+        "success": true,
+        "data": {
+          "record_count": 1,
+          "molecule_id": "mol-b9351f655c",
+          "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+          "molecular_formula": "C110H95Cl10N5O15",
+          "molecular_weight": 2081.519999999994,
+          "atom_count": 235,
+          "bond_count": 245,
+          "has_3d_coords": true,
+          "properties": {
+            "molecule_id": "mol-b9351f655c",
+            "SMILES": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+            "MolecularFormula": "C110H95Cl10N5O15",
+            "conformer_seed": "42",
+            "conformer_method": "ETKDGv3",
+            "force_field": "MMFF94",
+            "optimization_status": "not_converged",
+            "optimization_energy_kcal_mol": "376.85922345",
+            "optimization_converged": "false",
+            "optimization_max_iterations": "200",
+            "mmff_status_code": "1"
+          },
+          "reparsed_successfully": true
+        },
+        "metadata": {
+          "operation": "read_molecule",
+          "duration_ms": 3.349,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+          "warnings": [],
+          "tool": "rdkit_read_molecule"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.941+00:00",
+      "ended_at": "2026-12-17T08:20:00.945+00:00",
+      "duration_ms": 3.622,
+      "error": null
+    },
+    {
+      "name": "close_document",
+      "status": "success",
+      "tool": "chemdraw_close_document",
+      "input": {
+        "document_token": "e457eee71b30446c98e03faf2010280b"
+      },
+      "output": {
+        "success": true,
+        "data": null,
+        "metadata": {
+          "operation": "close_document",
+          "duration_ms": 599.618,
+          "target_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/workflow_it_copy.cdxml",
+          "warnings": [],
+          "tool": "chemdraw_close_document"
+        }
+      },
+      "started_at": "2026-12-17T08:20:00.945+00:00",
+      "ended_at": "2026-12-17T08:20:01.545+00:00",
+      "duration_ms": 599.859,
+      "error": null
+    }
+  ],
+  "result": {
+    "chemdraw_availability": {
+      "available": true,
+      "installed": true,
+      "running": true,
+      "responsive": true,
+      "version": "22.0.0.22",
+      "capabilities": [
+        "export.cdxml",
+        "export.pdf",
+        "clean.selection",
+        "open_document",
+        "document.close",
+        "selection.read",
+        "export.sdf",
+        "export.mol",
+        "selection.select_all",
+        "clean.document"
+      ],
+      "reason": null
+    },
+    "rdkit_availability": {
+      "available": true,
+      "version": "2026.09.3",
+      "capabilities": [
+        "parse_smiles",
+        "read_mol",
+        "read_sdf",
+        "get_molecule_info",
+        "convert_smiles",
+        "export.mol",
+        "export.sdf",
+        "conformer.generate_3d",
+        "optimize.mmff94",
+        "optimize.mmff94s"
+      ],
+      "reason": null
+    },
+    "selection": {
+      "smiles": "N#C[C@H](OC([C@H]1[C@@H](/C=C(Cl)/Cl)C1(C)C)=O)C2=CC=CC(OC3=CC=CC=C3)=C2.N#C[C@H](OC([C@H]4[C@@H](/C=C(Cl)/Cl)C4(C)C)=O)C5=CC=CC(OC6=CC=CC=C6)=C5.N#C[C@H](OC([C@H]7[C@H](/C=C(Cl)/Cl)C7(C)C)=O)C8=CC=CC(OC9=CC=CC=C9)=C8.N#C[C@@H](OC([C@@H]%10[C@H](/C=C(Cl)/Cl)C%10(C)C)=O)C%11=CC=CC(OC%12=CC=CC=C%12)=C%11.N#C[C@@H](OC([C@@H]%13[C@@H](/C=C(Cl)/Cl)C%13(C)C)=O)C%14=CC=CC(OC%15=CC=CC=C%15)=C%14",
+      "molecular_formula": "C110H95Cl10N5O15",
+      "molecular_weight": 2081.49,
+      "exact_mass": 2075.37099439,
+      "elemental_analysis": "C, 63.47; H, 4.60; Cl, 17.03; N, 3.36; O, 11.53"
+    },
+    "molecule_info": {
+      "molecule_id": "mol-b9351f655c",
+      "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+      "molecular_formula": "C110H95Cl10N5O15",
+      "molecular_weight": 2081.519999999998,
+      "exact_mass": 2075.3709941399998,
+      "atom_count": 140,
+      "heavy_atom_count": 140,
+      "bond_count": 150,
+      "has_3d_coords": false,
+      "source": "smiles",
+      "source_path": null,
+      "record_index": null,
+      "record_count": 1,
+      "properties": {}
+    },
+    "conformer": {
+      "molecule_id": "mol-b9351f655c",
+      "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+      "molecular_formula": "C110H95Cl10N5O15",
+      "molecular_weight": 2081.519999999998,
+      "seed": 42,
+      "method": "ETKDGv3",
+      "conformer_id": 0,
+      "num_atoms": 235,
+      "num_heavy_atoms": 140,
+      "num_bonds": 245,
+      "hydrogens_added": true,
+      "has_3d_coords": true,
+      "status": "generated",
+      "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf",
+      "exported_file": {
+        "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_3d.sdf",
+        "format": "sdf",
+        "size_bytes": 20225,
+        "sha256": "ee998a5419388f78115d3c2abb5b76666465239f15a6f2bcb90f28c4e338e523",
+        "validated": true,
+        "validation_summary": {
+          "valid": true,
+          "format": "sdf",
+          "exists": true,
+          "size_bytes": 20225,
+          "record_count": 1,
+          "valid_record_count": 1
+        }
+      }
+    },
+    "optimization": {
+      "molecule_id": "mol-b9351f655c",
+      "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+      "molecular_formula": "C110H95Cl10N5O15",
+      "force_field": "MMFF94",
+      "supported": true,
+      "status": "not_converged",
+      "converged": false,
+      "initial_energy": 580.1881338147485,
+      "energy": 376.8592234499677,
+      "energy_unit": "kcal/mol",
+      "status_code": 1,
+      "iterations": null,
+      "max_iterations": 200,
+      "output_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+      "exported_file": {
+        "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/intermediate/chemdraw_to_3d_1797495596_fda401_optimized.sdf",
+        "format": "sdf",
+        "size_bytes": 20472,
+        "sha256": "64caaec0277aa9ef81fee1a3c8977e5058865f41d868cbc5c2fa57e491a68927",
+        "validated": true,
+        "validation_summary": {
+          "valid": true,
+          "format": "sdf",
+          "exists": true,
+          "size_bytes": 20472,
+          "record_count": 1,
+          "valid_record_count": 1
+        }
+      }
+    },
+    "export": {
+      "path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result.sdf",
+      "format": "sdf",
+      "size_bytes": 20472,
+      "sha256": "64caaec0277aa9ef81fee1a3c8977e5058865f41d868cbc5c2fa57e491a68927",
+      "validated": true,
+      "validation_summary": {
+        "valid": true,
+        "format": "sdf",
+        "exists": true,
+        "size_bytes": 20472,
+        "record_count": 1,
+        "valid_record_count": 1
+      }
+    },
+    "verification": {
+      "record_count": 1,
+      "molecule_id": "mol-b9351f655c",
+      "canonical_smiles": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+      "molecular_formula": "C110H95Cl10N5O15",
+      "molecular_weight": 2081.519999999994,
+      "atom_count": 235,
+      "bond_count": 245,
+      "has_3d_coords": true,
+      "properties": {
+        "molecule_id": "mol-b9351f655c",
+        "SMILES": "CC1(C)[C@@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C(=O)O[C@H](C#N)c2cccc(Oc3ccccc3)c2)[C@@H]1C=C(Cl)Cl.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@@H]1C(=O)O[C@@H](C#N)c1cccc(Oc2ccccc2)c1.CC1(C)[C@H](C=C(Cl)Cl)[C@H]1C(=O)O[C@H](C#N)c1cccc(Oc2ccccc2)c1",
+        "MolecularFormula": "C110H95Cl10N5O15",
+        "conformer_seed": "42",
+        "conformer_method": "ETKDGv3",
+        "force_field": "MMFF94",
+        "optimization_status": "not_converged",
+        "optimization_energy_kcal_mol": "376.85922345",
+        "optimization_converged": "false",
+        "optimization_max_iterations": "200",
+        "mmff_status_code": "1"
+      },
+      "reparsed_successfully": true
+    },
+    "input_unchanged": true,
+    "input_sha256": "57ed3478a547699c3398f41ac07b944419b568644ff928da0d406aaf6c616c44",
+    "output_size_bytes": 20472,
+    "output_sha256": "64caaec0277aa9ef81fee1a3c8977e5058865f41d868cbc5c2fa57e491a68927"
+  },
+  "error": null,
+  "report_path": "/Users/grace/Desktop/chemistry-harness-integration/workspace/output/workflow_it_result_report.json"
+}
