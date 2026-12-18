@@ -12,7 +12,7 @@ MCP Client / Agent → MCP Server (STDIO) → Tools → Adapters → ChemDraw 22
 
 已实现并真实验证的端到端工作流：**ChemDraw CDXML → 读取结构 SMILES → RDKit 解析 → ETKDGv3 生成三维构象 → MMFF94/MMFF94s 优化 → 导出有效 SDF → 输出验证与完整任务报告**。
 
-MOE 目前在本机未安装且无授权/官方接口可验证，尚未实现 MOE Adapter，详见 [docs/moe-integration-status.md](docs/moe-integration-status.md)。
+> 当前三维构象生成与力场优化由 **RDKit** 提供，**不是 MOE**。MOE 在本机尚未安装且没有可验证的授权/官方接口，因此当前没有 MOE Adapter、MOE 工具或 MOE 计算结果；后续如具备条件，可在保持现有分层和接口的前提下接入或替换为 MOE 后端，详见 [第 11 节 MOE 状态与后续替换说明](#11-moe-状态与后续替换说明) 与 [docs/moe-integration-status.md](docs/moe-integration-status.md)。
 
 ## 2. 架构概览
 
@@ -20,7 +20,7 @@ MOE 目前在本机未安装且无授权/官方接口可验证，尚未实现 MO
 | --- | --- | --- |
 | MCP Server | `mcp_server/` | 注册工具、定义参数 Schema、STDIO 传输、结果序列化与异常兜底；日志仅写 stderr |
 | Tools | `tools/` | 面向 Agent 的纯 JSON 工具接口（ChemDraw 8 个 + RDKit 7 个）；管理 `document_token`，跨工具使用文件引用 |
-| Adapters | `adapters/chemdraw/`、`adapters/rdkit/` | 封装 ChemDraw AppleScript 与 RDKit 计算；统一返回 `AdapterResult`，不向调用方暴露平台对象 |
+| Adapters | `adapters/chemdraw/`、`adapters/rdkit/`（未来可扩展 `adapters/moe/`） | 封装 ChemDraw AppleScript 与 RDKit 计算；统一返回 `AdapterResult`，不向调用方暴露平台对象；计算后端可按同一契约扩展或替换 |
 | 工作流 | `workflows/` | 仅通过 Tools 编排端到端流程，记录每一步的输入、输出、起止时间、状态与错误 |
 | 共享层 | `harness/` | 配置（路径/默认参数）、stderr 日志、JSON 序列化辅助 |
 | 数据区 | `workspace/` | `input/` 只读、`intermediate/` 与 `output/` 可写；`WorkspacePolicy` 统一校验路径与覆盖规则 |
@@ -33,7 +33,8 @@ MOE 目前在本机未安装且无授权/官方接口可验证，尚未实现 MO
 chemistry-harness-integration/
 ├── adapters/
 │   ├── chemdraw/              # ChemDraw Adapter（macOS AppleScript 实现、公共模型与路径安全策略）
-│   └── rdkit/                 # RDKit Adapter（解析/读取/转换/3D 构象/MMFF 优化/导出）
+│   ├── rdkit/                 # RDKit Adapter（当前计算后端：解析/读取/转换/3D 构象/MMFF 优化/导出）
+│   └── moe/                   # （规划中，未实现）未来 MOE Adapter，沿用相同分层与契约
 ├── tools/
 │   ├── chemdraw_tools.py      # ChemDrawToolset
 │   └── rdkit_tools.py         # RDKitToolset
@@ -207,12 +208,42 @@ SDF 至少保留属性：`molecule_id`、`SMILES`、`MolecularFormula`、`force_
 - ChemDraw 工具依赖 macOS 上运行的 ChemDraw 22；跨平台仅 RDKit 部分可用；
 - 工作流一次处理一个 CDXML 输入。
 
-## 11. MOE 状态
+## 11. MOE 状态与后续替换说明
 
-- 本机 `/Applications` 仅有 ChemDraw 22.0.0.app 与 ChemOffice+.app；无 MOE/Schrödinger/BIOVIA 安装；
-- `~/Downloads/Moe` 仅有未完成的 `.downloading` 文件与安装教程视频，不是已安装软件；`moe`/`svl` 不在 PATH；无可用授权与官方接口可验证；
-- 因此未实现 MOE Adapter、未注册 MOE 工具、未用 RDKit 冒充 MOE；已预留适配器/Tools 接口边界；
-- 完整检查记录与未来集成前置条件见 [docs/moe-integration-status.md](docs/moe-integration-status.md)。
+### 11.1 当前状态：尚未接入 MOE
+
+- 本机检查结果：`/Applications` 中仅有 ChemDraw，没有 MOE / Schrödinger 应用；`which moe`、`which svl` 不存在；`~/Downloads/Moe` 只有未完成的 `.downloading` 文件和安装教程视频，不是已安装软件；没有可验证的授权或官方自动化接口。
+- 因此当前**未实现 MOE Adapter、未注册 MOE 工具、未产生任何 MOE 计算结果**。
+- 当前工作流中的 3D 构象（ETKDGv3）和力场优化（MMFF94/MMFF94s）均由 **RDKit** 完成；SDF 属性、报告与文档均如实记录 RDKit/MMFF 来源，**不会用 RDKit 冒充 MOE**。
+- 不根据 Windows 示例或教程推断 macOS 支持方式；ChemDraw + RDKit 链路已独立完成并通过验收。
+
+### 11.2 为什么后续可以替换/接入 MOE
+
+项目按分层设计，计算引擎被隔离在 Adapter 层，上层不依赖 RDKit 内部对象：
+
+| 部分 | 当前实现 | 接入 MOE 后可能的变化 |
+| --- | --- | --- |
+| ChemDraw 交互 | `adapters/chemdraw/`（macOS AppleScript） | 保持不变；ChemDraw 仍负责读取/导出结构与读取 SMILES |
+| 计算后端 | `adapters/rdkit/`（RDKit） | 新增 `adapters/moe/`，实现 `MoeAdapter` 并复用 `AdapterResult`、错误码、`WorkspacePolicy`；可作为替代后端或并存后端 |
+| Tools 层 | `tools/rdkit_tools.py` 的 7 个 `rdkit_*` 工具 | 真实验证后新增 `moe_check_availability`、`moe_run_svl`、`moe_convert_molecule`、`moe_export_molecule` 等工具；名称与结果明确标识来源，不覆盖 RDKit 工具语义 |
+| MCP Server | 注册 15 个工具（ChemDraw 8 + RDKit 7） | 仅在 MOE Adapter 通过真实集成测试后注册 MOE 工具并补充协议测试，避免向 Agent 声明不可用能力 |
+| 工作流 | `chemdraw_to_3d_workflow` 使用 RDKit 3D/MMFF | 可新增 MOE 优化/构象工作流，或通过显式后端参数选择 RDKit/MOE；报告中记录引擎/后端与力场信息，SDF 仍作为跨工具交换格式 |
+
+### 11.3 未来接入 MOE 的前置条件
+
+在实现 `adapters/moe/` 之前，需要先在目标机器上确认：
+
+1. MOE 已安装并可正常启动，拥有有效授权；
+2. 确认目标平台（macOS / Linux / Windows）官方支持的自动化入口：命令行批处理、SVL 脚本执行方式（如 `moe -s`、SVL socket 或其他官方接口）与输入输出格式（`.mdb`、`.mol`、`.sdf` 等）；
+3. 记录 MOE 版本、安装路径、可执行文件位置、许可证配置方式；
+4. 完成最小真实样例验证：读取一个结构文件、执行一次计算或转换并导出可解析结果；
+5. 再实现 Adapter/Tools/MCP 注册/工作流集成与测试。
+
+### 11.4 当前边界与兼容性
+
+- 在 MOE 未验证前，不向 Agent 暴露任何 MOE 工具或能力，避免虚假能力声明；
+- 接入 MOE 不会影响既有 ChemDraw Adapter、RDKit Adapter、统一 JSON 返回结构、`WorkspacePolicy` 路径与防覆盖规则，也不会要求修改 MCP Client（服务端协议与客户端保持解耦）；
+- 完整环境检查命令、结果与预留接口草案见 [docs/moe-integration-status.md](docs/moe-integration-status.md)。
 
 ## 12. 文档索引
 
